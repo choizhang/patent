@@ -4,11 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat Widget</title>
-    <style>
-        .n8n-chat-ui-bot-chat-container {
-            display: none !important;
-        }
-    </style>
 </head>
 <body>
     <n8nchatui-inpage></n8nchatui-inpage>
@@ -16,55 +11,55 @@
     <script type="module" defer>
   import Chatbot from "https://cdn.n8nchatui.com/v1/embed.js";
   Chatbot.initFull({
-    "n8nChatUrl": "http://localhost:5678/webhook-test/c6e49370-0f2a-4164-96ba-4614ee70240d",
+    "n8nChatUrl": "https://n8n-nkzkjjyu.ap-southeast-1.clawcloudrun.com/webhook/5c172dca-91a8-41e0-a69d-b1ae7ad57c14/chat",
     "metadata": {}, // Include any custom data to send with each message to your n8n workflow
     "theme": {
       "button": {
-        "iconColor": "#373434",
-        "backgroundColor": "#ffc8b8"
+        "iconColor": "#373434", // 顶部文字颜色
+        "backgroundColor": "#fff" // 顶部背景色
       },
       "chatWindow": {
         "borderRadiusStyle": "rounded",
         "avatarBorderRadius": 25,
         "messageBorderRadius": 6,
         "showTitle": true,
-        "title": "N8N Chat UI Bot",
+        "title": "专利通 -- 您的7x24小时AI专利合伙人👋 ， 如果您有任何问题欢迎联系微信: choizhang",
         "titleAvatarSrc": "https://www.svgrepo.com/show/339963/chat-bot.svg",
-        "avatarSize": 40,
-        "welcomeMessage": "Hello! This is the default welcome message",
-        "errorMessage": "Please connect me to n8n first",
-        "backgroundColor": "#ffffff",
+        "avatarSize": 26,
+        "welcomeMessage": "我是您的专属AI助手，能帮您从创意构思一直到完成专业的专利初稿。我的主要功能和步骤如下：1️⃣ 创意构思：与您深入探讨，理清发明思路。2️⃣ 相似度分析：检索全球专利，分析技术差异。3️⃣ 初稿撰写：为您生成结构化的专业专利稿件。4️⃣ 修改润色：根据您的反馈对稿件进行优化。5️⃣ 生成检索报告：将所有分析结果汇总成正式报告。如果您不熟悉流程，可以先查看 示例教程 。准备好就开始吧！",
+        "errorMessage": "请先连接到 n8n 服务器。  ",
+        "backgroundColor": "#f5f5f5", // 对话框主背景色
         "height": 0,
         "width": 0,
         "fontSize": 16,
         "starterPrompts": [
-          "Who are you?",
-          "What do you do?"
+          "我想写一篇如何检测人工智能作弊的专利",
+          "你能做些什么呢"
         ],
         "starterPromptFontSize": 15,
         "renderHTML": false,
-        "clearChatOnReload": false,
+        "clearChatOnReload": false, // 是否在页面刷新时清除聊天记录
         "showScrollbar": false,
         "botMessage": {
-          "backgroundColor": "#f36539",
-          "textColor": "#fafafa",
+          "backgroundColor": "#fff",
+          "textColor": "#000",
           "showAvatar": true,
           "avatarSrc": "https://www.svgrepo.com/show/334455/bot.svg"
         },
         "userMessage": {
-          "backgroundColor": "#fff6f3",
-          "textColor": "#050505",
+          "backgroundColor": "#95ec69",
+          "textColor": "#000",
           "showAvatar": true,
           "avatarSrc": "https://www.svgrepo.com/show/532363/user-alt-1.svg"
         },
         "textInput": {
-          "placeholder": "Type your query",
+          "placeholder": "1创意构思/2相似度分析/3初稿撰写/4修改润色/5生成检索报告",
           "backgroundColor": "#ffffff",
           "textColor": "#1e1e1f",
-          "sendButtonColor": "#f36539",
-          "maxChars": 50,
-          "maxCharsWarningMessage": "You exceeded the characters limit. Please input less than 50 characters.",
-          "autoFocus": false,
+          "sendButtonColor": "#07c160",
+          "maxChars": 500,
+          "maxCharsWarningMessage": "超出字符限制，请输入少于 500 个字符。",
+          "autoFocus": true,
           "borderRadius": 6,
           "sendButtonBorderRadius": 50
         }
@@ -73,7 +68,7 @@
     });
   </script>
 
-  <script>
+  <!-- <script>
   // 确保在 DOM 完全加载后再执行
   document.addEventListener('DOMContentLoaded', () => {
     // 1. 找到承载 Shadow DOM 的主元素
@@ -103,7 +98,7 @@
       console.error('未能找到 n8nchatui-inpage 元素或其 Shadow Root。');
     }
   });
-</script>
+</script> -->
 
 </body>
 </html>
