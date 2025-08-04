@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget</title>
+    <style>
+        .n8n-chat-ui-bot-chat-container {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <n8nchatui-inpage></n8nchatui-inpage>
+
+    <script type="module" defer>
+  import Chatbot from "https://cdn.n8nchatui.com/v1/embed.js";
+  Chatbot.initFull({
+    "n8nChatUrl": "http://localhost:5678/webhook-test/c6e49370-0f2a-4164-96ba-4614ee70240d",
+    "metadata": {}, // Include any custom data to send with each message to your n8n workflow
+    "theme": {
+      "button": {
+        "iconColor": "#373434",
+        "backgroundColor": "#ffc8b8"
+      },
+      "chatWindow": {
+        "borderRadiusStyle": "rounded",
+        "avatarBorderRadius": 25,
+        "messageBorderRadius": 6,
+        "showTitle": true,
+        "title": "N8N Chat UI Bot",
+        "titleAvatarSrc": "https://www.svgrepo.com/show/339963/chat-bot.svg",
+        "avatarSize": 40,
+        "welcomeMessage": "Hello! This is the default welcome message",
+        "errorMessage": "Please connect me to n8n first",
+        "backgroundColor": "#ffffff",
+        "height": 0,
+        "width": 0,
+        "fontSize": 16,
+        "starterPrompts": [
+          "Who are you?",
+          "What do you do?"
+        ],
+        "starterPromptFontSize": 15,
+        "renderHTML": false,
+        "clearChatOnReload": false,
+        "showScrollbar": false,
+        "botMessage": {
+          "backgroundColor": "#f36539",
+          "textColor": "#fafafa",
+          "showAvatar": true,
+          "avatarSrc": "https://www.svgrepo.com/show/334455/bot.svg"
+        },
+        "userMessage": {
+          "backgroundColor": "#fff6f3",
+          "textColor": "#050505",
+          "showAvatar": true,
+          "avatarSrc": "https://www.svgrepo.com/show/532363/user-alt-1.svg"
+        },
+        "textInput": {
+          "placeholder": "Type your query",
+          "backgroundColor": "#ffffff",
+          "textColor": "#1e1e1f",
+          "sendButtonColor": "#f36539",
+          "maxChars": 50,
+          "maxCharsWarningMessage": "You exceeded the characters limit. Please input less than 50 characters.",
+          "autoFocus": false,
+          "borderRadius": 6,
+          "sendButtonBorderRadius": 50
+        }
+      }
+    }
+    });
+  </script>
+
+  <script>
+  // 确保在 DOM 完全加载后再执行
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. 找到承载 Shadow DOM 的主元素
+    const hostElement = document.querySelector('n8nchatui-inpage');
+
+    if (hostElement && hostElement.shadowRoot) {
+      // 2. 获取 Shadow DOM 的根节点
+      const shadowRoot = hostElement.shadowRoot;
+
+      // 3. 创建一个新的 style 标签
+      const style = document.createElement('style');
+      
+      // 4. 定义要隐藏元素的 CSS 规则
+      //    我们直接针对该 span 的父级 div 下的所有 span 操作
+      //    使用 !important 来确保覆盖任何内联样式
+      style.textContent = `
+        .n8n-chat-ui-bot-chat-container span {
+          display: none !important;
+        }
+      `;
+
+      // 5. 将 style 标签附加到 Shadow DOM 中
+      shadowRoot.appendChild(style);
+      
+      console.log('成功注入CSS，已隐藏指定元素。');
+    } else {
+      console.error('未能找到 n8nchatui-inpage 元素或其 Shadow Root。');
+    }
+  });
+</script>
+
+</body>
+</html>

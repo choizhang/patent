@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题解答 - 专利通</title>
+    
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // 自定义Tailwind配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0056b3',
+                        secondary: '#4A90E2',
+                        dark: '#2c3e50',
+                        light: '#f8f9fa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 复用首页的样式 */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #4A90E2;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --white-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* 使用Inter字体 */
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: var(--white-color);
+        }
+
+        .container {
+            max-width: 900px; /* QA页面内容区可以窄一些，更易读 */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        h2 {
+            /* text-align: center; */ /* 移除此行，使用 Tailwind 类 */
+            /* margin-bottom: 40px; */ /* 移除此行，使用 Tailwind 类 */
+            font-size: 2.2rem; /* 保持字体大小 */
+            color: var(--primary-color); /* 保持颜色 */
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+
+        /* 移除 .navbar 样式，将使用 Tailwind 类 */
+        /* .navbar {
+            background: var(--white-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        } */
+
+        /* --- FAQ区域样式 --- */
+        .faq-accordion details {
+            background: var(--light-color);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .faq-accordion summary {
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+        }
+        
+        .faq-accordion summary::after {
+            content: '+';
+            font-size: 1.8rem;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-accordion details[open] summary::after {
+            transform: translateY(-50%) rotate(45deg);
+        }
+        
+        .faq-accordion .faq-content {
+            padding: 0 20px 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .faq-accordion .faq-content p {
+            margin: 0;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: #aaa;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="./imgs/logo.png" alt="专利通 Logo" class="h-8 w-8">
+                <span class="text-2xl font-bold text-primary">专利通</span>
+            </a>
+            <nav class="flex items-center space-x-8">
+                <a href="index.html" class="text-gray-600 hover:text-primary">返回首页</a>
+                <a href="#" id="cta-button-faq" class="bg-primary text-white font-bold py-2 px-6 rounded-full hover:bg-opacity-90">立即体验</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FAQ内容区 -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="text-center mb-10 text-3xl md:text-4xl font-bold text-primary">常见问题解答 (FAQ)</h2>
+
+            <div class="faq-accordion">
+                <!-- 问题 1: 安全性 -->
+                <details>
+                    <summary>我的发明创意是高度机密的，使用专利通安全吗？</summary>
+                    <div class="faq-content">
+                        <p><b>绝对安全，这是我们的最高优先级。</b>我们承诺：<br>
+                        1. <b>数据传输加密：</b> 您与专利通之间的所有通信都采用行业标准的SSL/TLS加密。<br>
+                        2. <b>对话隔离：</b> 每个用户的对话都是独立且隔离的，我们绝不会将您的数据用于任何其他目的。<br>
+                        3. <b>不会用于训练：</b> 我们郑重承诺，绝不会使用您的任何输入内容或发明构思来训练我们的AI模型。</p>
+                    </div>
+                </details>
+
+                <!-- 问题 2: 核心价值 -->
+                <details>
+                    <summary>专利通能完全替代人类专利律师吗？</summary>
+                    <div class="faq-content">
+                        <p>不能。专利通的定位是“您的7x24小时AI专利合伙人”，而非替代品。它是一个极其强大的 <b>效率工具</b> 和 <b>初稿撰写助手</b>，可以为您完成80%的繁琐工作，如技术交底书整理、现有技术检索和初稿撰写。但对于最终的权利要求布局、法律风险评估和官方提交，我们仍然建议您咨询专业的专利律师或代理人，以确保您的权利得到最大化的保护。</p>
+                    </div>
+                </details>
+
+                <!-- 问题 3: 保证 -->
+                <details>
+                    <summary>使用专利通撰写的稿件能保证100%获得授权吗？</summary>
+                    <div class="faq-content">
+                        <p>不能。任何专利申请都无法保证100%授权，这取决于许多因素，包括发明的“新颖性、创造性和实用性”以及审查员的判断。专利通的核心价值在于<b>极大提升您申请文件的专业性和撰写效率</b>，它会根据事实进行客观的现有技术分析，为您提供一份高质量、结构化的初稿，从而<b>显著提高您申请的成功概率</b>，但它不提供任何法律上的授权担保。</p>
+                    </div>
+                </details>
+
+                <!-- 问题 4: 目标用户 -->
+                <details>
+                    <summary>哪些人最适合使用专利通？</summary>
+                    <div class="faq-content">
+                        <p>专利通特别适合以下人群：<br>
+                        - <b>个人发明家与技术爱好者：</b> 快速将灵感转化为规范的专利文本。<br>
+                        - <b>初创公司与中小企业：</b> 以极低的成本高效完成早期技术的专利布局。<br>
+                        - <b>高校师生与科研人员：</b> 将科研成果快速整理成高质量的技术交底书和专利初稿。<br>
+                        - <b>企业内部的研发工程师：</b> 在没有专利代理人介入的初期，快速评估和记录自己的创新点。</p>
+                    </div>
+                </details>
+                
+                <!-- 问题 5: 收费 -->
+                <details>
+                    <summary>专利通如何收费？</summary>
+                    <div class="faq-content">
+                        <p>目前，专利通正处于公测推广阶段，您可以<b>免费体验</b>所有核心功能。我们未来可能会推出面向高用量企业用户的付费套餐，但我们承诺始终会为个人发明家和早期初创公司提供普惠的方案。</p>
+                    </div>
+                </details>
+
+                 <!-- 问题 6: 技术问题 -->
+                <details>
+                    <summary>如果AI的回答不理想或者卡住了，我该怎么办？</summary>
+                    <div class="faq-content">
+                        <p>AI有时也需要引导。您可以尝试以下方法：<br>
+                        1. <b>换一种方式提问：</b> 尝试用更具体、更清晰的语言描述您的需求。<br>
+                        2. <b>提供更多信息：</b> 如果您觉得AI的分析不够深入，可以主动补充更多的背景信息或技术细节。<br>
+                        3. <b>刷新会话：</b> 在极少数情况下，您可以尝试刷新页面开始一个新的会话。<br>
+                        如果问题仍然存在，请随时通过[您的联系方式或反馈渠道]与我们联系。</p>
+                    </div>
+                </details>
+
+                 <!-- 问题 7: AI写专利 -->
+                <details>
+                    <summary>AI能不能帮我写专利？</summary>
+                    <div class="faq-content">
+                        <p>AI可以作为强大的辅助工具，帮助您撰写专利的“初稿”或“草稿”。专利通能够根据您提供的技术交底书或发明描述，自动生成符合专利规范的申请文件初稿，包括权利要求书、说明书等。这能极大地提高撰写效率，并确保格式的规范性。然而，<b>AI目前不具备创造性，其内容是基于已有数据训练生成，真正的发明创意和核心创造性仍然来源于用户。</b> 最终的专利申请仍需经过专业专利律师或代理人的审核和修改，以确保法律严谨性和最大化保护范围。</p>
+                    </div>
+                </details>
+
+                <!-- 问题 8: 加载时间 -->
+                <details>
+                    <summary>加载转圈很长时间是正常的吗？</summary>
+                    <div class="faq-content">
+                        <p>是的，这是正常的。由于AI模型处理复杂任务（如专利撰写和现有技术分析）需要较长时间，您可能会看到加载转圈持续一段时间。无论最终结果是成功还是失败，系统都会给出明确的返回信息。请您耐心等待，不要关闭页面或重复提交。</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 专利通 (Patent Tong). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const experienceUrl = 'https://n8n-nkzkjjyu.ap-southeast-1.clawcloudrun.com/webhook/5c172dca-91a8-41e0-a69d-b1ae7ad57c14/chat';
+        document.getElementById('cta-button-faq').href = experienceUrl;
+        document.getElementById('cta-button-faq').target = '_blank';
+        document.getElementById('cta-button-faq').rel = 'noopener noreferrer';
+    </script>
+</body>
+</html>

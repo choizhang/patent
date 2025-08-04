@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专利通 - 您的7x24小时AI专利合伙人</title>
+    
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/marked/4.3.0/marked.min.js"></script>
+
+    <script>
+        // 自定义Tailwind配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0056b3',
+                        secondary: '#4A90E2',
+                        dark: '#2c3e50',
+                        light: '#f8f9fa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 为滚动动画准备的基础样式 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Chat Widget Custom Styling (Overrides for Tailwind where necessary) */
+        #chat-widget-container {
+            height: 500px; /* Fixed height for the chat widget */
+        }
+        #chat-widget-body {
+            flex: 1;
+            overflow-y: auto;
+        }
+        #chat-widget-body p {
+            margin-bottom: 15px; /* Adjust spacing between messages */
+        }
+    </style>
+    <style>
+        /* Markdown Basic Styling for Chat Bubbles */
+        #chat-widget-body p {
+            margin-bottom: 0.5rem; /* Smaller margin for paragraphs within markdown */
+        }
+        #chat-widget-body h1, #chat-widget-body h2, #chat-widget-body h3, #chat-widget-body h4, #chat-widget-body h5, #chat-widget-body h6 {
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        #chat-widget-body h1 { font-size: 1.5em; }
+        #chat-widget-body h2 { font-size: 1.4em; }
+        #chat-widget-body h3 { font-size: 1.3em; }
+        #chat-widget-body ul, #chat-widget-body ol {
+            margin-left: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        #chat-widget-body ul li {
+            list-style-type: disc;
+        }
+        #chat-widget-body ol li {
+            list-style-type: decimal;
+        }
+        #chat-widget-body strong {
+            font-weight: bold;
+        }
+        #chat-widget-body em {
+            font-style: italic;
+        }
+        #chat-widget-body a {
+            color: #0056b3; /* primary color */
+            text-decoration: underline;
+        }
+        #chat-widget-body pre {
+            background-color: #e9ecef;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 0.5rem;
+        }
+        #chat-widget-body code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            background-color: #e9ecef;
+            padding: 0.2em 0.4em;
+            border-radius: 0.25rem;
+        }
+    </style>
+    <style>
+        /* Dot Pulse Loading Animation */
+        .dot-pulse {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #999;
+            color: #999;
+            animation: dotPulse 1.5s infinite ease-in-out;
+        }
+
+        .dot-pulse-2 {
+            animation-delay: 0.2s;
+        }
+
+        .dot-pulse-3 {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(0.75);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark font-sans">
+
+    <!-- 导航栏 -->
+    <header id="navbar" class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="./imgs/logo.png" alt="专利通 Logo" class="h-8 w-8">
+                <span class="text-2xl font-bold text-primary">专利通</span>
+            </a>
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-600 hover:text-primary transition-colors duration-300">核心功能</a>
+                <a href="#how-it-works" class="text-gray-600 hover:text-primary transition-colors duration-300">工作原理</a>
+                <a href="example.html" class="text-gray-600 hover:text-primary transition-colors duration-300 font-medium">✨ 示例教程</a>
+                <a href="faq.html" class="text-gray-600 hover:text-primary transition-colors duration-300">常见问题</a>
+                <a href="#" class="cta-link bg-primary text-white font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transform hover:-translate-y-0.5 transition-all duration-300 shadow-lg hover:shadow-primary/40">
+                    立即体验
+                </a>
+            </nav>
+            <!-- 移动端汉堡菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-dark focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#features" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light">核心功能</a>
+            <a href="#how-it-works" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light">工作原理</a>
+            <a href="./example.html" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light">✨ 示例教程</a>
+            <a href="faq.html" class="block py-2 px-6 text-sm text-gray-700 hover:bg-light">常见问题</a>
+            <a href="#" class="cta-link block py-4 px-6 text-sm text-primary font-bold bg-light">立即体验</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner & 主要介绍 -->
+        <section id="hero" class="bg-light pt-12 pb-20">
+            <div class="container mx-auto px-6 text-center">
+                <div class="reveal">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-dark leading-tight mb-4">从一个想法，到一份专利</h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8">专利通，您的7x24小时AI专利合伙人。</p>
+                    <!-- 更新: 添加 cta-link class -->
+                    <a href="#" class="cta-link bg-primary text-white font-bold py-4 px-10 rounded-full hover:bg-opacity-90 transform hover:-translate-y-1 transition-all duration-300 shadow-xl hover:shadow-primary/50 inline-block">
+                        开启您的创新之旅
+                    </a>
+                </div>
+                <div class="reveal mt-12">
+                    <img src="./imgs/banner.png"
+                         alt="专利通 - 从复杂到清晰的专利申请之路"
+                         class="rounded-xl shadow-2xl mx-auto w-full max-w-5xl"
+                         onerror="this.onerror=null;this.src='https://placehold.co/1200x600/cccccc/ffffff?text=Image+Not+Found';">
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心功能 -->
+        <section id="features" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="reveal text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary">全流程智能服务，一“通”百通</h2>
+                    <p class="text-gray-500 mt-2 max-w-2xl mx-auto">从灵感激发到文稿撰写，我们为您提供端到端的AI解决方案。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 功能卡片 -->
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.311a7.5 7.5 0 01-7.5 0c-1.255 0-2.443.29-3.5.832m14.5.002c1.057-.542 2.245-.832 3.5-.832a7.5 7.5 0 010 15c-1.255 0-2.443-.29-3.5-.832m0 0a12.06 12.06 0 00-4.5 0m4.5 0a12.06 12.06 0 014.5 0" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">智能启发与构思</h3>
+                        <p class="text-gray-600">通过苏格拉底式的对话，挖掘您发明的核心创新点，将模糊的想法变得清晰、具体。</p>
+                    </div>
+                    <!-- 重复其他卡片... -->
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                           <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">深度现有技术分析</h3>
+                        <p class="text-gray-600">自动提炼关键词，进行全球专利检索，并生成客观的对比分析报告，评估新颖性。</p>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                           <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">专业稿件一键生成</h3>
+                        <p class="text-gray-600">将所有讨论成果，一键生成包含13个部分的结构化专业专利初稿，包含逻辑清晰的流程图。</p>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                           <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">专家级审查与优化</h3>
+                        <p class="text-gray-600">您可以随时对初稿提出修改意见，AI会像专利审查员一样，不仅执行修改，更会提出优化建议。</p>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                           <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">文件报告随时下载</h3>
+                        <p class="text-gray-600">无论是检索报告还是最终的专利初稿，都可以随时要求AI为您生成格式规范的文档。</p>
+                    </div>
+                    <div class="reveal bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                        <div class="bg-blue-100 text-primary rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                           <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-3">10分钟高效产出</h3>
+                        <p class="text-gray-600">将过去数周甚至数月的工作，浓缩在平均10分钟的对话中。极大提升效率，让创新跟上思考。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工作流程 -->
+        <section id="how-it-works" class="bg-light py-20 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="reveal text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary">只需三步，轻松搞定</h2>
+                </div>
+                <!-- 响应式时间线 -->
+                <div class="relative">
+                    <!-- 桌面端连接线 -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-blue-200" style="transform: translateY(-50%);"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row justify-between items-center">
+                        <!-- 步骤 1 -->
+                        <div class="reveal w-full md:w-1/3 p-4">
+                            <div class="relative text-center">
+                                <!-- 移动端连接线 -->
+                                <div class="md:hidden h-16 w-1 bg-blue-200 absolute top-12 left-1/2 -translate-x-1/2"></div>
+                                <div class="mx-auto w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-4xl font-bold border-8 border-light shadow-lg relative z-10">1</div>
+                                <h3 class="text-xl font-bold mt-6 mb-2">发起对话</h3>
+                                <p class="text-gray-600">像和朋友聊天一样，告诉专利通您的初步想法或需求。</p>
+                            </div>
+                        </div>
+                        <!-- 步骤 2 -->
+                        <div class="reveal w-full md:w-1/3 p-4 mt-8 md:mt-0">
+                             <div class="relative text-center">
+                                <!-- 移动端连接线 -->
+                                <div class="md:hidden h-16 w-1 bg-blue-200 absolute top-12 left-1/2 -translate-x-1/2"></div>
+                                <div class="mx-auto w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-4xl font-bold border-8 border-light shadow-lg relative z-10">2</div>
+                                <h3 class="text-xl font-bold mt-6 mb-2">AI全程引导</h3>
+                                <p class="text-gray-600">专利通会通过提问、分析、检索，与您共同完成所有必要步骤。</p>
+                            </div>
+                        </div>
+                        <!-- 步骤 3 -->
+                        <div class="reveal w-full md:w-1/3 p-4 mt-8 md:mt-0">
+                             <div class="relative text-center">
+                                <div class="mx-auto w-24 h-24 rounded-full bg-primary text-white flex items-center justify-center text-4xl font-bold border-8 border-light shadow-lg relative z-10">3</div>
+                                <h3 class="text-xl font-bold mt-6 mb-2">获取专业文稿</h3>
+                                <p class="text-gray-600">在对话结束时，收获一份结构完整、内容专业的专利文稿或报告。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最终行动号召 -->
+        <section id="final-cta" class="py-20 bg-gradient-to-r from-primary to-secondary">
+            <div class="container mx-auto px-6 text-center">
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">准备好将您的下一个伟大想法变为现实了吗？</h2>
+                    <p class="text-white/80 mt-4 mb-8 max-w-2xl mx-auto">别再让繁琐的流程束缚您的创新。立即体验专利通，感受AI带来的颠覆性效率，让您的智慧成果得到最快、最专业的保护。</p>
+                    <!-- 更新: 添加 cta-link class -->
+                    <a href="#" class="cta-link bg-white text-primary font-bold py-4 px-10 rounded-full hover:bg-gray-100 transform hover:-translate-y-1 transition-all duration-300 shadow-xl hover:shadow-white/30 inline-block">
+                        立即免费体验专利通
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>© 2025 专利通 (Patent Tong). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<!-- Chat Widget Button -->
+<button id="chat-widget-button" class="fixed bottom-5 right-5 bg-primary text-white border-none w-14 h-14 rounded-full cursor-pointer text-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 z-50">💬</button>
+
+<!-- Chat Widget -->
+<div id="chat-widget-container" class="fixed bottom-5 right-5 w-96 h-128 bg-white rounded-xl shadow-2xl flex-col z-50 overflow-hidden hidden">
+    <div id="chat-widget-header" class="bg-primary text-white p-5 font-bold flex justify-between items-center text-lg rounded-t-xl">
+        <span>AI数字客服</span>
+        <button onclick="closeChatWidget()" class="bg-transparent border-none text-white text-xl cursor-pointer">✖</button>
+    </div>
+    <div id="chat-widget-body" class="flex-1 p-5 overflow-y-auto">
+        <p class="mb-4 p-3 rounded-lg text-sm break-words bg-gray-100 text-gray-800"><strong>您好, 有什么可以帮助您的吗？</strong></p>
+    </div>
+    <div id="chat-widget-footer" class="p-3 border-t border-gray-200 flex gap-3">
+        <input type="text" id="chat-widget-input" placeholder="关于专利通的知识我都知道哦" class="flex-1 p-2 border border-gray-300 rounded-lg outline-none focus:border-primary">
+        <button id="chat-widget-send" class="bg-primary text-white border-none p-2 px-4 rounded-lg cursor-pointer hover:bg-opacity-90 transition-colors duration-300">发送</button>
+    </div>
+</div>
+
+    <script>
+        // --- 更新: 设置所有“立即体验”按钮的链接 ---
+        const experienceUrl = 'https://n8n-nkzkjjyu.ap-southeast-1.clawcloudrun.com/webhook/5c172dca-91a8-41e0-a69d-b1ae7ad57c14/chat';
+        const ctaButtons = document.querySelectorAll('.cta-link');
+
+        ctaButtons.forEach(button => {
+            button.href = experienceUrl;
+            button.target = '_blank'; // 在新标签页中打开
+            button.rel = 'noopener noreferrer'; // 增加安全性
+        });
+
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- 平滑滚动和锚点偏移逻辑 ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // 仅当链接不是行动号召(CTA)按钮时才执行平滑滚动
+                if (!this.classList.contains('cta-link')) {
+                    e.preventDefault();
+
+                    // 如果是移动端菜单中的链接，则先关闭菜单
+                    if (!mobileMenu.classList.contains('hidden') && this.closest('#mobile-menu')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+
+                    const targetId = this.getAttribute('href');
+                    // 确保链接不是空的'#'
+                    if (targetId.length > 1) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            const navbar = document.getElementById('navbar');
+                            // 额外增加一点边距，避免标题紧贴导航栏
+                            const extraPadding = 20;
+                            const navbarHeight = navbar ? navbar.offsetHeight + extraPadding : extraPadding;
+                            const elementPosition = targetElement.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                }
+            });
+        });
+
+        // 滚动显示动画
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { // 提前100px触发
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // 页面加载时也检查一次
+        revealOnScroll();
+
+        // 导航栏滚动时改变样式
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Chat Widget Script
+        window.ChatWidgetConfig = {
+            webhook: {
+                // url: 'http://localhost:5678/webhook/3a0c7419-0f06-4ab0-9ec9-dde635d4f743',
+                url: 'https://n8n-nkzkjjyu.ap-southeast-1.clawcloudrun.com/webhook/3a0c7419-0f06-4ab0-9ec9-dde635d4f743',
+                route: 'general'
+            },
+            style: {
+                primaryColor: '#854fff',
+                secondaryColor: '#6b3fd4',
+                position: 'right',
+                backgroundColor: '#ffffff',
+                fontColor: '#333333'
+            }
+        };
+
+        // Function to generate or retrieve a unique chat ID
+        function getChatId() {
+            let chatId = sessionStorage.getItem("chatId");
+            if (!chatId) {
+                chatId = "chat_" + Math.random().toString(36).substr(2, 9); // Unique ID
+                sessionStorage.setItem("chatId", chatId);
+            }
+            return chatId;
+        }
+
+        // Show chat widget and hide bubble
+        document.getElementById("chat-widget-button").addEventListener("click", function() {
+            document.getElementById("chat-widget-container").style.display = "flex";
+            document.getElementById("chat-widget-button").style.display = "none";
+        });
+
+        // Close chat widget and show bubble
+        function closeChatWidget() {
+            document.getElementById("chat-widget-container").style.display = "none";
+            document.getElementById("chat-widget-button").style.display = "flex";
+        }
+
+        // Send message to n8n webhook
+        function sendMessage() {
+            let message = document.getElementById("chat-widget-input").value;
+            if (message.trim() === "") return;
+
+            let chatBody = document.getElementById("chat-widget-body");
+            let userMessageContainer = document.createElement("div");
+            userMessageContainer.classList.add("flex", "justify-end", "mb-3"); // Container for user message, aligned right
+
+            let newMessage = document.createElement("p");
+            newMessage.textContent = message;
+            newMessage.classList.add("bg-blue-500", "text-white", "rounded-lg", "p-3", "max-w-xs"); // Tailwind classes for user message, max-width added
+            
+            userMessageContainer.appendChild(newMessage);
+            chatBody.appendChild(userMessageContainer);
+            // Scroll to the bottom of the chat body after user message
+            newMessage.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+            let chatId = getChatId(); // Retrieve the session chat ID
+
+            // Add loading message
+            let loadingMessageContainer = document.createElement("div");
+            loadingMessageContainer.classList.add("flex", "justify-start", "mb-3");
+            let loadingMessage = document.createElement("p");
+            loadingMessage.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <div class="dot-pulse"></div>
+                    <div class="dot-pulse dot-pulse-2"></div>
+                    <div class="dot-pulse dot-pulse-3"></div>
+                </div>
+            `;
+            loadingMessage.classList.add("bg-gray-200", "text-gray-800", "rounded-lg", "p-3", "max-w-xs");
+            loadingMessageContainer.appendChild(loadingMessage);
+            chatBody.appendChild(loadingMessageContainer);
+            loadingMessage.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+            fetch(window.ChatWidgetConfig.webhook.url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sessionId: chatId,  // Attach chat ID for memory tracking
+                    chatInput: message,
+                    route: window.ChatWidgetConfig.webhook.route
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Remove loading message
+                chatBody.removeChild(loadingMessageContainer);
+
+                let botMessageContainer = document.createElement("div");
+                botMessageContainer.classList.add("flex", "justify-start", "mb-3"); // Container for bot message, aligned left
+
+                let botMessage = document.createElement("p");
+                botMessage.innerHTML = marked.parse(data.output || "Sorry, I couldn't understand that.");
+                botMessage.classList.add("bg-gray-200", "text-gray-800", "rounded-lg", "p-3", "max-w-xs"); // Tailwind classes for bot message, max-width added
+                
+                botMessageContainer.appendChild(botMessage);
+                chatBody.appendChild(botMessageContainer);
+                // Scroll to the bottom of the chat body with smooth animation
+                botMessage.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                // Remove loading message on error
+                chatBody.removeChild(loadingMessageContainer);
+                let errorMessageContainer = document.createElement("div");
+                errorMessageContainer.classList.add("flex", "justify-start", "mb-3");
+                let errorMessage = document.createElement("p");
+                errorMessage.textContent = "Error: Could not get a response.";
+                errorMessage.classList.add("bg-red-200", "text-red-800", "rounded-lg", "p-3", "max-w-xs");
+                errorMessageContainer.appendChild(errorMessage);
+                chatBody.appendChild(errorMessageContainer);
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            });
+
+            document.getElementById("chat-widget-input").value = "";
+        }
+
+        document.getElementById("chat-widget-send").addEventListener("click", sendMessage);
+
+        document.getElementById("chat-widget-input").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
