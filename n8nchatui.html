@@ -9,7 +9,7 @@
     <n8nchatui-inpage></n8nchatui-inpage>
 
     <script type="module" defer>
-  import Chatbot from "https://cdn.n8nchatui.com/v1/embed.js";
+  import Chatbot from "./embed.js";
   Chatbot.initFull({
     "n8nChatUrl": "https://n8n-nkzkjjyu.ap-southeast-1.clawcloudrun.com/webhook/5c172dca-91a8-41e0-a69d-b1ae7ad57c14/chat",
     "metadata": {}, // Include any custom data to send with each message to your n8n workflow
@@ -37,7 +37,7 @@
           "你能做些什么呢"
         ],
         "starterPromptFontSize": 15,
-        "renderHTML": false,
+        "renderHTML": true,
         "clearChatOnReload": false, // 是否在页面刷新时清除聊天记录
         "showScrollbar": false,
         "botMessage": {
@@ -57,8 +57,8 @@
           "backgroundColor": "#ffffff",
           "textColor": "#1e1e1f",
           "sendButtonColor": "#07c160",
-          "maxChars": 500,
-          "maxCharsWarningMessage": "超出字符限制，请输入少于 500 个字符。",
+          "maxChars": 2000,
+          "maxCharsWarningMessage": "超出字符限制，请输入少于 2000 个字符。",
           "autoFocus": true,
           "borderRadius": 6,
           "sendButtonBorderRadius": 50
